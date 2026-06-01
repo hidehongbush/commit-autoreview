@@ -1,0 +1,23 @@
+hooks/prepare-commit-msg
+  s_33f1cfaa9471e9::t_906d48dd13003a 5-8
+README.md
+  s_33f1cfaa9471e9::t_d085e572b86edd 55-66
+hooks/post-commit
+  s_33f1cfaa9471e9::t_dfb25a8302a941 4-7,9-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "241cab5ed4130b0caf8aff17f85f2b9b073ab4fe",
+  "prompts": {},
+  "sessions": {
+    "s_33f1cfaa9471e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67b68104-2375-4584-a080-81abe23cce7e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "hidehongbush <hjs031117@gmail.com>"
+    }
+  }
+}

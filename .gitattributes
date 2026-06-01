@@ -1,0 +1,2 @@
+# Hook scripts must stay LF so they run on macOS/Linux after a Windows checkout.
+* text=auto eol=lf

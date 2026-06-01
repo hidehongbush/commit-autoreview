@@ -1,9 +1,13 @@
 #!/bin/sh
 # AI code review on every commit (uses your local Claude Code + Codex CLIs)
 
+# Skip on demand:  SKIP_AI_REVIEW=1 git commit ...   (or NO_AI=1 to skip everything)
+[ -n "$NO_AI" ] && exit 0
+[ -n "$SKIP_AI_REVIEW" ] && exit 0
+
 # Don't recurse if a review is already running
-[ -n "$POSTLOG_REVIEWING" ] && exit 0
-export POSTLOG_REVIEWING=1
+[ -n "$AI_REVIEW_ACTIVE" ] && exit 0
+export AI_REVIEW_ACTIVE=1
 
 SHA=$(git rev-parse --short HEAD)
 DIFF=$(git show --format="commit %H%n%s%n" HEAD)

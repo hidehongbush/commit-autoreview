@@ -52,6 +52,18 @@ git commit --no-edit     # Claude writes the message, then both engines review
 
 ## Control
 
+One-off skips (set the env var for a single commit):
+
+| Goal | macOS / Linux / Git Bash | PowerShell |
+| --- | --- | --- |
+| Skip everything this commit | `NO_AI=1 git commit ...` | `$env:NO_AI=1; git commit ...; ri Env:NO_AI` |
+| Skip the review only | `SKIP_AI_REVIEW=1 git commit ...` | `$env:SKIP_AI_REVIEW=1; git commit ...; ri Env:SKIP_AI_REVIEW` |
+| Skip message generation only | `SKIP_AI_MSG=1 git commit` | `$env:SKIP_AI_MSG=1; git commit; ri Env:SKIP_AI_MSG` |
+
+Passing your own `-m "message"` already skips message generation (the review still runs).
+
+Persistent switches:
+
 | Goal | Command |
 | --- | --- |
 | Opt one repo out | `git config core.hooksPath .git/hooks` (run inside that repo) |

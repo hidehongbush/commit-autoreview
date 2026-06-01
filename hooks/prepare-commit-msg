@@ -2,6 +2,10 @@
 # Auto-fill the commit message from staged changes using Claude.
 # Only runs when YOU did not supply a message (no -m, no merge/squash/amend).
 
+# Skip on demand:  SKIP_AI_MSG=1 git commit   (or NO_AI=1 to skip everything)
+[ -n "$NO_AI" ] && exit 0
+[ -n "$SKIP_AI_MSG" ] && exit 0
+
 COMMIT_MSG_FILE="$1"
 COMMIT_SOURCE="$2"
 

@@ -1,0 +1,19 @@
+.gitattributes
+  s_33f1cfaa9471e9::t_a03b137b9bf884 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "8f3e1036de777cdb56de4c4c31c9b046c6d538e3",
+  "prompts": {},
+  "sessions": {
+    "s_33f1cfaa9471e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67b68104-2375-4584-a080-81abe23cce7e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "hidehongbush <hjs031117@gmail.com>"
+    }
+  }
+}

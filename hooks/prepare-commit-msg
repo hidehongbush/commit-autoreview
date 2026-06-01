@@ -1,0 +1,36 @@
+#!/bin/sh
+# Auto-fill the commit message from staged changes using Claude.
+# Only runs when YOU did not supply a message (no -m, no merge/squash/amend).
+
+COMMIT_MSG_FILE="$1"
+COMMIT_SOURCE="$2"
+
+# Skip when a message already exists (-m), or for merge/squash/amend/template
+case "$COMMIT_SOURCE" in
+  message|merge|squash|commit) exit 0 ;;
+esac
+
+command -v claude >/dev/null 2>&1 || exit 0
+
+# Nothing staged -> let git handle the empty-commit error
+git diff --cached --quiet && exit 0
+
+DIFF=$(git diff --cached | head -c 50000)
+
+MSG=$(printf '%s' "$DIFF" | claude -p "Below is a staged git diff. Write a commit message for it.
+Rules:
+- Output ONLY the commit message. No explanation, no markdown fences, no surrounding quotes.
+- Subject line: short imperative, sentence case, under 60 chars. Match this style: 'Animate landing feedback mockups', 'Refine Korean survey feedback copy'.
+- No conventional-commit prefixes (no feat:/fix:/chore:).
+- Do NOT use em dashes. Use commas or periods.
+- If the change is non-trivial, add a blank line then 1-3 short bullet points (- ...). Otherwise just the subject line.
+- Write in English." 2>/dev/null)
+
+[ -z "$MSG" ] && exit 0
+
+# Prepend the generated message above git's existing template/comments
+ORIG=$(cat "$COMMIT_MSG_FILE")
+{
+  printf '%s\n\n' "$MSG"
+  printf '%s\n' "$ORIG"
+} > "$COMMIT_MSG_FILE"

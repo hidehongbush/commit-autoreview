@@ -1,0 +1,31 @@
+#!/bin/sh
+# AI code review on every commit (uses your local Claude Code + Codex CLIs)
+
+# Don't recurse if a review is already running
+[ -n "$POSTLOG_REVIEWING" ] && exit 0
+export POSTLOG_REVIEWING=1
+
+SHA=$(git rev-parse --short HEAD)
+DIFF=$(git show --format="commit %H%n%s%n" HEAD)
+PROMPT="다음은 방금 만들어진 git 커밋이야. diff를 한국어로 짧게 코드리뷰해줘. 버그/위험/개선점 위주로, 없으면 '이상 없음'이라고만. 5줄 이내."
+
+echo ""
+echo "===== AI review for commit $SHA ====="
+
+if command -v claude >/dev/null 2>&1; then
+  echo ""
+  echo "----- [Claude] -----"
+  printf '%s' "$DIFF" | claude -p "$PROMPT" 2>&1
+fi
+
+if command -v codex >/dev/null 2>&1; then
+  echo ""
+  echo "----- [Codex] -----"
+  TMP=$(mktemp 2>/dev/null || echo "${TMP:-/tmp}/codex-review-$SHA.txt")
+  printf '%s' "$DIFF" | codex exec -s read-only --skip-git-repo-check --ephemeral -o "$TMP" "$PROMPT" >/dev/null 2>&1
+  cat "$TMP" 2>/dev/null
+  rm -f "$TMP" 2>/dev/null
+fi
+
+echo ""
+echo "===== end review $SHA ====="

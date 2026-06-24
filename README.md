@@ -1,3 +1,4 @@
+<img width="1774" height="887" alt="ChatGPT Image 2026년 6월 24일 오후 10_47_41" src="https://github.com/user-attachments/assets/0c3cc290-2ce4-4dfa-af64-15a6dd9c48d0" />
 # git-ai-review
 
 Local git hooks that use your own `claude` and `codex` CLIs to:
